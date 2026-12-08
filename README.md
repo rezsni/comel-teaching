@@ -23,6 +23,6 @@
 - 계산 결과를 해석해나 격자 해와 비교하는 셀을 둡니다(예: 보 처짐의 상대오차가 정해 둔 값 이하인지 `assert`로 확인).
 - 과제 정답은 이 저장소에 올리지 않습니다.
 
-## 자동 점검
+## 자동 점검과 PDF
 
-`main`에 올라오는 모든 노트북은 GitHub Actions가 처음부터 다시 실행합니다(`.github/workflows/notebooks.yml`). 노트북이 오류 없이 끝나고, 해석해 비교의 `assert`가 모두 통과해야 합니다.
+`main`에 올라오는 모든 노트북은 GitHub Actions가 처음부터 다시 실행합니다(`.github/workflows/notebooks.yml`, `.github/scripts/build.py`). 오류 없이 끝나고 해석해 비교의 `assert`가 모두 통과한 노트북만 실행 결과까지 담긴 PDF로 만들어 `pdf` 브랜치에 올리고, 통과한 노트북 목록(`index.json`)도 함께 올립니다. 강의실에서 강의 자료를 추가할 때 이 목록에서 노트북을 고르면 Colab 링크와 PDF가 붙습니다.
