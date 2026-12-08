@@ -1,7 +1,0 @@
-# Packages the notebooks use, for the GitHub Actions run.
-# Pin each to the version the notebooks pin in their first cell (read off Colab with `pip show <name>`)
-# once the first notebook is in. PyTorch is added for the second semester (PINN).
-numpy
-scipy
-matplotlib
-pandas

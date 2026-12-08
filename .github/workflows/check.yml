@@ -1,0 +1,39 @@
+# The notebooks here are the student copies, made from the instructor's source in a private repository, which
+# checks them with their answers and publishes them here with the handout PDFs (branch pdf). This run only checks
+# that what is published here holds no answer, no instructor notes and no outputs.
+name: check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No answers, notes or outputs in the student copies
+        shell: python
+        run: |
+          import json, re, sys
+          from pathlib import Path
+          bad = []
+          for p in sorted(Path('.').glob('*/*.ipynb')):
+              nb = json.loads(p.read_text(encoding='utf-8'))
+              if not re.match(r'^\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.ipynb$', p.name):
+                  bad.append(f'{p}: file name')
+              for i, c in enumerate(nb.get('cells', [])):
+                  src = ''.join(c.get('source', []))
+                  if 'BEGIN SOLUTION' in src or 'END SOLUTION' in src:
+                      bad.append(f'{p} cell {i}: answer markers')
+                  tags = c.get('metadata', {}).get('tags', [])
+                  if 'instructor' in tags or re.match(r'#+\s*(\d+\.\s*)?Instructor notes', src.strip(), re.I):
+                      bad.append(f'{p} cell {i}: instructor notes')
+                  if c.get('cell_type') == 'code' and c.get('outputs'):
+                      bad.append(f'{p} cell {i}: outputs')
+          print('\n'.join(bad) or 'clean')
+          sys.exit(1 if bad else 0)
