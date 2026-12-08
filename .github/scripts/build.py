@@ -38,11 +38,13 @@ def html_of(nb):
     html = re.sub(r'<script[^>]*mathjax[^>]*>.*?</script>', '', html, flags=re.S | re.I)
     html = re.sub(r'<script type="text/x-mathjax-config">.*?</script>', '', html, flags=re.S)
     k = KATEX.as_uri()
+    # the JS strings must read '\\[' and '\\(' (a backslash, then the bracket): a lone '\[' in JS is just '[', which
+    # made every bracketed phrase of the notes into math (found with the W12 notebook, 9 Dec 2026)
     return html.replace('</head>', f'''<link rel="stylesheet" href="{k}/katex.min.css">
 <script src="{k}/katex.min.js"></script><script src="{k}/contrib/auto-render.min.js"></script>
 <script>document.addEventListener('DOMContentLoaded', () => renderMathInElement(document.body, {{delimiters: [
   {{left: '$$', right: '$$', display: true}}, {{left: '$', right: '$', display: false}},
-  {{left: '\\[', right: '\\]', display: true}}, {{left: '\\(', right: '\\)', display: false}}], throwOnError: false}}));</script>
+  {{left: '\\\\[', right: '\\\\]', display: true}}, {{left: '\\\\(', right: '\\\\)', display: false}}], throwOnError: false}}));</script>
 {CSS}</head>''', 1)
 
 
