@@ -1,6 +1,8 @@
 # The notebooks here are the student copies, made from the instructor's source in a private repository, which
 # checks them with their answers and publishes them here with the handout PDFs (branch pdf). This run only checks
-# that what is published here holds no answer, no instructor notes and no outputs.
+# what is published here: the file names (NN-COMEL-<course code>-<topic>.ipynb), no answer, no instructor notes, no
+# outputs but the pictures of Colab form cells (figure code folded under '# @title', drawn when the copy is made),
+# and the lab's logo, copyright line, closing license cell and license metadata (CC BY-NC-ND 4.0).
 name: check
 
 on:
@@ -21,12 +23,14 @@ jobs:
         run: |
           import json, re, sys
           from pathlib import Path
+          LICENSE = 'https://creativecommons.org/licenses/by-nc-nd/4.0/'
           bad = []
           for p in sorted(Path('.').glob('*/*.ipynb')):
               nb = json.loads(p.read_text(encoding='utf-8'))
-              if not re.match(r'^\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.ipynb$', p.name):
-                  bad.append(f'{p}: file name')
-              for i, c in enumerate(nb.get('cells', [])):
+              if not re.match(r'^\d{2}-COMEL-[a-z0-9]+-[a-z0-9]+(-[a-z0-9]+)*\.ipynb$', p.name):
+                  bad.append(f'{p}: file name (NN-COMEL-<course code>-<topic>.ipynb)')
+              cells = nb.get('cells', [])
+              for i, c in enumerate(cells):
                   src = ''.join(c.get('source', []))
                   if 'BEGIN SOLUTION' in src or 'END SOLUTION' in src:
                       bad.append(f'{p} cell {i}: answer markers')
@@ -34,6 +38,18 @@ jobs:
                   if 'instructor' in tags or re.match(r'#+\s*(\d+\.\s*)?Instructor notes', src.strip(), re.I):
                       bad.append(f'{p} cell {i}: instructor notes')
                   if c.get('cell_type') == 'code' and c.get('outputs'):
-                      bad.append(f'{p} cell {i}: outputs')
+                      form = c.get('metadata', {}).get('cellView') == 'form'
+                      if not form or any(o.get('output_type') != 'display_data' for o in c['outputs']):
+                          bad.append(f'{p} cell {i}: outputs')
+              first = next((''.join(c.get('source', [])) for c in cells if c.get('cell_type') == 'markdown'), '')
+              if not re.match(r'<img src="data:image/png;base64,[A-Za-z0-9+/=]+" width="\d+" alt="COMEL', first):
+                  bad.append(f'{p}: no logo at the top of the first text cell')
+              if not re.search(r'^© \d{4} .*' + re.escape(LICENSE), first, re.M):
+                  bad.append(f'{p}: no copyright line in the first text cell')
+              last = cells[-1] if cells else {}
+              if last.get('id') != 'comel-copyright' or LICENSE not in ''.join(last.get('source', [])):
+                  bad.append(f'{p}: no closing license cell')
+              if nb.get('metadata', {}).get('license') != 'CC-BY-NC-ND-4.0':
+                  bad.append(f'{p}: license metadata')
           print('\n'.join(bad) or 'clean')
           sys.exit(1 if bad else 0)
