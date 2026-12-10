@@ -2,8 +2,8 @@
 # checks them with their answers and publishes them here with the handout PDFs (branch pdf). This run only checks
 # what is published here: the file names (NN-COMEL-<course code>-<topic>.ipynb), no answer, no instructor notes, no
 # outputs but the pictures of Colab form cells (figure code folded under '# @title', drawn when the copy is made),
-# and the lab's header (the COMEL mark beside links to the lab and its site), copyright line, closing license cell
-# and license metadata (CC BY-NC-ND 4.0).
+# and the lab's header (the COMEL picture linked to the lab's site), copyright line, closing license cell and license
+# metadata (CC BY-NC-ND 4.0).
 name: check
 
 on:
@@ -45,9 +45,10 @@ jobs:
               first = next((''.join(c.get('source', [])) for c in cells if c.get('cell_type') == 'markdown'), '')
               site = 'https://www.wonohlee.net'
               head = first.split('\n', 1)[0]
-              if not re.match(r'<a href="' + re.escape(site) + r'"><img src="data:image/png;base64,[A-Za-z0-9+/=]+" '
-                              r'width="\d+" align="left" alt="COMEL"></a>', head) or head.count('](' + site + ')') != 2:
-                  bad.append(f'{p}: no header (the COMEL mark and the lab and site links) at the top of the first text cell')
+              # the header: a PNG picture inside the notebook, linked to the lab's site (the mark beside two text lines,
+              # or since week01 the mark and both lines drawn as one picture; Prof. Lee, 10 Dec 2026)
+              if not re.match(r'<a href="' + re.escape(site) + r'"><img src="data:image/png;base64,[A-Za-z0-9+/=]+"[^>]*></a>', head):
+                  bad.append(f'{p}: no header (the COMEL picture linked to the lab site) at the top of the first text cell')
               if not re.search(r'^© \d{4} .*' + re.escape(LICENSE), first, re.M):
                   bad.append(f'{p}: no copyright line in the first text cell')
               last = cells[-1] if cells else {}
