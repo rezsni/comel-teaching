@@ -42,7 +42,7 @@ jobs:
                       if not form or any(o.get('output_type') != 'display_data' for o in c['outputs']):
                           bad.append(f'{p} cell {i}: outputs')
               first = next((''.join(c.get('source', [])) for c in cells if c.get('cell_type') == 'markdown'), '')
-              if not re.match(r'<img src="data:image/png;base64,[A-Za-z0-9+/=]+" width="\d+" alt="COMEL', first):
+              if not re.match(r'(<a href="[^"]*">)?<img src="data:image/png;base64,[A-Za-z0-9+/=]+" width="\d+"[^>]*alt="COMEL', first):
                   bad.append(f'{p}: no logo at the top of the first text cell')
               if not re.search(r'^© \d{4} .*' + re.escape(LICENSE), first, re.M):
                   bad.append(f'{p}: no copyright line in the first text cell')
