@@ -1,0 +1,57 @@
+{
+  "notebooks": [
+    {
+      "nb": "solid-mechanics/00-COMEL-solmech-colab-and-python.ipynb",
+      "title": "Chapter 00. Getting Started: Google Colab and Python",
+      "chapter": 0,
+      "week": 0,
+      "topic": "Getting Started: Google Colab and Python",
+      "date": "2026-12-11",
+      "slides": "https://raw.githubusercontent.com/rezsni/comel-teaching/pdf/slides/solid-mechanics/00-COMEL-solmech-colab-and-python_slides.pdf",
+      "instructor": [
+        "ipynb",
+        "pdf",
+        "pptx"
+      ],
+      "pdf": "https://raw.githubusercontent.com/rezsni/comel-teaching/pdf/pdf/solid-mechanics/00-COMEL-solmech-colab-and-python.pdf",
+      "ok": true
+    },
+    {
+      "nb": "solid-mechanics/01-COMEL-solmech-introduction.ipynb",
+      "title": "Chapter 01. Introduction: From Particles to Deformable Bodies",
+      "chapter": 1,
+      "week": 1,
+      "topic": "Introduction: From Particles to Deformable Bodies",
+      "date": "2026-12-11",
+      "slides": "https://raw.githubusercontent.com/rezsni/comel-teaching/pdf/slides/solid-mechanics/01-COMEL-solmech-introduction_slides.pdf",
+      "instructor": [
+        "ipynb",
+        "pdf",
+        "pptx"
+      ],
+      "pdf": "https://raw.githubusercontent.com/rezsni/comel-teaching/pdf/pdf/solid-mechanics/01-COMEL-solmech-introduction.pdf",
+      "ok": true
+    },
+    {
+      "nb": "solid-mechanics/02-COMEL-solmech-stress-and-strain.ipynb",
+      "title": "Chapter 02. Stress and Strain in One Dimension",
+      "chapter": 2,
+      "week": 2,
+      "topic": "Stress and Strain in One Dimension",
+      "date": "2026-12-12",
+      "slides": "https://raw.githubusercontent.com/rezsni/comel-teaching/pdf/slides/solid-mechanics/02-COMEL-solmech-stress-and-strain_slides.pdf",
+      "pdf": "https://raw.githubusercontent.com/rezsni/comel-teaching/pdf/pdf/solid-mechanics/02-COMEL-solmech-stress-and-strain.pdf",
+      "ok": true
+    },
+    {
+      "nb": "solid-mechanics/12-COMEL-solmech-cantilever-pinn.ipynb",
+      "title": "Chapter 12. Beam Deflection (Statically Determinate): Euler–Bernoulli Theory and a Physics-Informed Neural Network",
+      "chapter": 12,
+      "week": 12,
+      "topic": "Beam Deflection (Statically Determinate): Euler–Bernoulli Theory and a Physics-Informed Neural Network",
+      "date": "2026-12-10",
+      "pdf": "https://raw.githubusercontent.com/rezsni/comel-teaching/pdf/pdf/solid-mechanics/12-COMEL-solmech-cantilever-pinn.pdf",
+      "ok": true
+    }
+  ]
+}
